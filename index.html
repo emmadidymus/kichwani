@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kichwani</title>
+<meta name="description" content="Weka simu kichwani, washkaji wakupe hints. Bonge la game kwa familia na marafiki.">
+<link rel="icon" href="icon-180.png">
+<style>
+@font-face{font-family:K;src:url(regular.ttf);font-display:swap}
+@font-face{font-family:K;src:url(bold.ttf);font-weight:700;font-display:swap}
+:root{--blue:#0070a8;--yellow:#fcd116;--ink:#1c1c1e;--cream:#fff7e4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:K,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.4;overflow-x:hidden}
+.in{max-width:66rem;margin:0 auto;padding:4rem 1.25rem}
+h1{font-size:clamp(3.4rem,13vw,7rem);line-height:1}
+h2{font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin-bottom:2rem;text-align:center}
+
+/* top */
+.top{background:var(--blue);color:#fff}
+.top .in{display:grid;gap:3rem;align-items:center;text-align:center;padding-top:2rem}
+@media(min-width:52rem){.top .in{grid-template-columns:1fr 1fr;text-align:left}.buttons{justify-content:flex-start!important}}
+.logo{width:4.5rem;border-radius:1.1rem;margin-bottom:.75rem}
+.top p{font-size:1.35rem;margin:1rem 0 1.75rem}
+.buttons{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.btn{padding:.9rem 1.7rem;border-radius:3rem;font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ink);background:var(--yellow);box-shadow:0 .3rem 0 #0004}
+.btn.white{background:#fff}
+.btn:active{transform:translateY(.25rem);box-shadow:0 .05rem 0 #0004}
+.btn:focus-visible{outline:.2rem solid var(--ink);outline-offset:.2rem}
+
+/* phone drawing */
+.phone{width:100%;max-width:27rem;margin:0 auto;aspect-ratio:2/1;background:var(--blue);border:.7rem solid var(--ink);border-radius:2rem;transform:rotate(-6deg);box-shadow:0 1.5rem 3rem #0006;position:relative;display:grid;place-items:center;color:#fff}
+.phone strong{font-size:clamp(1.8rem,8vw,3rem);text-align:center;padding:0 1rem}
+.phone span{position:absolute;top:.6rem;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:2rem;padding:.05rem .8rem;font-weight:700}
+.phone i{position:absolute;left:1rem;right:1rem;bottom:.5rem;height:.8rem;background:linear-gradient(135deg,var(--yellow) 50%,transparent 50%) 0 0/.8rem .8rem,linear-gradient(225deg,var(--yellow) 50%,transparent 50%) 0 0/.8rem .8rem}
+
+/* kanga-style edge */
+.edge{height:1.25rem;background:linear-gradient(135deg,var(--blue) 50%,transparent 50%) 0 0/1.25rem 1.25rem,linear-gradient(225deg,var(--blue) 50%,var(--yellow) 50%) 0 0/1.25rem 1.25rem}
+
+/* categories */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.25rem}
+.card{min-height:12rem;border-radius:1.5rem;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 .7rem 1.5rem #0002;border:.35rem solid #ffffff55;transform:rotate(-1.5deg)}
+.card:nth-child(even){transform:rotate(1.5deg)}
+.card img{width:3.5rem;margin:0 0 auto auto}
+.card h3{font-size:1.7rem;line-height:1.2}
+.blue{background:var(--blue);color:#fff}.yellow{background:var(--yellow)}.ink{background:var(--ink);color:#fff}
+.yellow img,.yellow:nth-child(2) img{filter:brightness(0)}
+
+/* how to play */
+.how{background:#fff}
+ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;counter-reset:step}
+li{counter-increment:step;display:flex;gap:1rem;align-items:center;background:var(--cream);border-radius:1.25rem;padding:1.25rem;font-size:1.15rem}
+li::before{content:counter(step);flex:none;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700;font-size:1.4rem}
+
+.teams{background:var(--yellow);text-align:center}
+.teams p{font-size:1.4rem}
+.end{background:var(--ink);color:#fff;text-align:center}
+.end .buttons{justify-content:center!important;margin-bottom:2rem}
+.end p{color:#d1d1d6;max-width:34rem;margin:.6rem auto}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <div>
+      <img class="logo" src="icon-180.png" alt="">
+      <h1>Kichwani</h1>
+      <p>Weka simu kichwani, washkaji wakupe hints. Bonge la game kwa familia na marafiki.</p>
+      <div class="buttons">
+        <a class="btn" href="Kichwani.apk" download>Download (Android)</a>
+        <a class="btn white" href="play/">Cheza kwenye iPhone</a>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true"><span>58</span><strong>Daladala</strong><i></i></div>
+  </div>
+</header>
+<div class="edge"></div>
+
+<section>
+  <div class="in">
+    <h2>Chagua vibe lako</h2>
+    <div class="cards">
+      <article class="card blue"><img src="play/d_maisha.png" alt=""><h3>Maisha ya Bongo</h3><p>Daladala, Luku, Mama ntilie na kibao kingine</p></article>
+      <article class="card yellow"><img src="play/d_mpira.png" alt=""><h3>Mpira</h3><p>Simba, Yanga hadi Ulaya</p></article>
+      <article class="card ink"><img src="play/d_mastaa.png" alt=""><h3>Bongo Flava</h3><p>Wasanii wetu wakali</p></article>
+      <article class="card yellow"><img src="play/d_igiza.png" alt=""><h3>Igiza</h3><p>Igiza bila kusema neno</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="in">
+    <h2>Unachezaje?</h2>
+    <ol>
+      <li>Chagua kundi, kisha bonyeza Anza.</li>
+      <li>Weka simu kichwani, screen iwaangalie wenzako.</li>
+      <li>Wape nafasi wakupe hints. Marufuku kutaja neno lenyewe!</li>
+      <li>Umepatia? Inamisha chini.</li>
+      <li>Imekushinda? Inua juu.</li>
+      <li>Rudisha simu wima, neno jipya litakuja. Una sekunde 60 tu.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="teams">
+  <div class="in">
+    <h2>Timu mbili, nani mkali?</h2>
+    <p>Chezeni raundi 2, 3 au 5. Ukipatia unapata pointi 2.</p>
+  </div>
+</section>
+
+<footer class="end">
+  <div class="in">
+    <h2>Unasubiri nini?</h2>
+    <div class="buttons">
+      <a class="btn" href="Kichwani.apk" download>Download (Android)</a>
+      <a class="btn white" href="play/">Cheza kwenye iPhone</a>
+    </div>
+    <p>Android: Ukishadownload, fungua file na uruhusu kuinstall.</p>
+    <p>iPhone: Fungua kwa Safari, bonyeza Share, kisha Add to Home Screen.</p>
+  </div>
+</footer>
+
+</body>
+</html>
