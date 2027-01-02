@@ -1,0 +1,68 @@
+@font-face { font-family: K; src: url(regular.ttf); font-weight: 400; }
+@font-face { font-family: K; src: url(bold.ttf); font-weight: 700; }
+:root { --blue:#0070a8; --dark:#005c8c; --ink:#1c1c1e; --muted:#636366; --cream:#fff7e4;
+  --raised:#2c2c2e; --yellow:#fcd116; --black:#0e0e10; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ink); font-family: K, system-ui, sans-serif; line-height: 1.25; }
+#app { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; }
+/* A phone held upright (or with rotation locked) still gets the sideways game. */
+@media (orientation: portrait) {
+  #app { width: 100vh; width: 100dvh; height: 100vw; transform-origin: top left; transform: translateX(100vw) rotate(90deg); }
+}
+.screen { position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column;
+  padding: 1rem max(2rem, env(safe-area-inset-right)) 1rem max(2rem, env(safe-area-inset-left)); animation: fade .22s ease; }
+@media (orientation: portrait) {
+  .screen { padding-left: max(2rem, env(safe-area-inset-top)); padding-right: max(2rem, env(safe-area-inset-bottom)); }
+}
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+.middle { justify-content: center; align-items: center; text-align: center; }
+.middle > * { flex-shrink: 0; }
+.cream { background: var(--cream); color: var(--ink); }
+.black { background: var(--black); color: #fff; }
+.accent { color: var(--yellow); }
+.muted { color: var(--muted); }
+h1 { font-size: 3.2rem; line-height: 1.05; transform: rotate(-2deg); }
+h2 { font-size: 2.3rem; line-height: 1.15; }
+button { font: 700 1.05rem K, system-ui, sans-serif; border: 0; color: inherit; background: none; cursor: pointer; }
+button:active { transform: scale(.96); opacity: .85; }
+.pill { min-height: 3rem; min-width: 11rem; padding: .5rem 1.75rem; border-radius: 2rem; box-shadow: 0 2px 6px #0003; }
+.pill.plain { box-shadow: none; }
+.row { display: flex; gap: .9rem; justify-content: center; align-items: stretch; }
+.header { display: flex; align-items: center; flex-shrink: 0; min-height: 2.75rem; }
+.header button { width: 5rem; text-align: left; min-height: 2.75rem; }
+.header b { flex: 1; text-align: center; font-size: 1.5rem; }
+.header span { width: 5rem; }
+.card { position: relative; flex: 1; min-width: 0; border-radius: 1.4rem; text-align: left; box-shadow: 0 4px 10px #0004;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: .7rem 1.1rem; }
+.card::after { content: ''; position: absolute; inset: .4rem; border: 2px solid currentColor; opacity: .25; border-radius: 1rem; }
+.card b { font-size: 1.25rem; line-height: 1.15; } .card small { font-size: .8rem; font-weight: 400; }
+.card .doodle { position: absolute; top: .7rem; right: .8rem; }
+.card:nth-child(odd) { transform: rotate(-1.2deg); } .card:nth-child(even) { transform: rotate(1.2deg); }
+.doodle { display: block; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; flex-shrink: 0; }
+.grid { display: grid; gap: .8rem; margin-top: .6rem; }
+.grid .card { height: 7.6rem; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .6rem; }
+.step { display: flex; gap: .75rem; align-items: center; background: #fff; border-radius: 1.25rem; padding: .6rem .9rem; box-shadow: 0 2px 5px #0002; }
+.step i { font-style: normal; font-weight: 700; font-size: 1.2rem; background: var(--yellow); width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; transform: rotate(-6deg); }
+.step b { display: block; font-size: 1.1rem; } .step small { font-size: .85rem; color: var(--muted); }
+.pindo { flex-shrink: 0; height: .85rem; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 14L11 4L22 14z' fill='%23fcd116'/%3E%3Ccircle cx='0' cy='4' r='2' fill='%23fcd116'/%3E%3Ccircle cx='22' cy='4' r='2' fill='%23fcd116'/%3E%3C/svg%3E") repeat-x left bottom / auto 100%; }
+.edge { position: absolute; left: 0; right: 0; bottom: 0; }
+input { font: 700 1.2rem K, system-ui, sans-serif; text-align: center; border: 0; border-radius: 1.1rem; min-height: 3.2rem; width: 100%;
+  background: #fff; color: var(--ink); -webkit-user-select: text; user-select: text; }
+.play { overflow: hidden; align-items: center; color: #fff; background: var(--dark); padding-bottom: 1.4rem; touch-action: none; }
+.play.yes { background: var(--yellow); color: var(--black); } .play.no { background: var(--black); color: var(--yellow); }
+.timer { font-size: 1.5rem; font-weight: 700; background: #fff; color: var(--ink); border-radius: 2rem; width: 4.5rem; min-height: 3rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.word { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1.1; width: 100%; }
+.hints { display: flex; justify-content: space-between; width: 100%; font-size: .95rem; }
+.quit { position: absolute; top: .6rem; left: max(1rem, env(safe-area-inset-left)); width: 2.75rem; height: 2.75rem; font-size: 1.3rem; color: #fff; }
+.play.yes .quit, .play.no .quit { color: inherit; }
+.result { flex-direction: row; gap: 1rem; overflow: hidden; }
+.side { flex: 2; overflow-y: auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.side > * { flex-shrink: 0; } .side > :first-child { margin-top: auto; } .side > :last-child { margin-bottom: auto; }
+.words { flex: 3; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; border-radius: 1.25rem; padding: .6rem 1.1rem; }
+.words p { padding: .5rem 0; font-size: 1.1rem; color: var(--muted); } .words p.ok { color: var(--ink); font-weight: 700; }
+.shade { position: absolute; inset: 0; background: #0008; display: flex; align-items: center; justify-content: center; }
+.sheet { background: #fff; color: var(--ink); border-radius: 1.25rem; padding: 1.25rem 1.75rem; text-align: center; }
